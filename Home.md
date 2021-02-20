@@ -10,9 +10,7 @@ FitLayout/2 is an extensible Java framework for web document rendering, modeling
 - **Page segmentation algorithms** for performing page segmentation on the rendered pages and the corresponding **area tree model** that describe the segmentation result. Currently, the following page segmentation methods are available:
   - **[VIPS](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-vips)** - Vision-based page segmentation
   - **[BCS](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-bcs)** - Block clustering segmentation \
-  
    The framework provides all necessary tools and data structures for easily implementing more page segmentation algorithms.
-
 - **RDF-based storage** for storing the rendered pages, segmentation results and other *artifacts* in a common storage. The rendered pages and the segmentation results are described using the [prepared ontologies](https://github.com/FitLayout/FitLayout.github.io/tree/main/ontology) and may be stored in a common storage or shared. This allows to analyze the rendered pages repeatedly with no need to re-render them. Moreover, this allows easy annotation of any part of the pages with different metadata and querying the page contents using SPARQL.
 - **Infrastructure** that puts everything together. It allows automation of the web document analysis process and invocation of the individual steps.
 
