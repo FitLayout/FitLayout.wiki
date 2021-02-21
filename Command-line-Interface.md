@@ -6,7 +6,7 @@ For the local installation (FitLayout.jar) run:
 ```
 java -jar FitLayout.jar <commands>
 ```
-Make sure that the `FitLayout.jar` and optionally the `config.properties` configuration file (see [[Configuration|Installation#configuration]]  are in the current working directory.
+Make sure that the `FitLayout.jar` and optionally the `config.properties` configuration file (see [[Configuration|Installation#configuration]]) are in the current working directory.
 
 For the docker container, get the `fitlayout.sh` script according to the [configuration instructions](https://github.com/FitLayout/docker-images/tree/main/fitlayout-cli) and then run:
 
