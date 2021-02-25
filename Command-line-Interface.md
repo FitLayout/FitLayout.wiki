@@ -115,6 +115,12 @@ RENDER [OPTIONS] <url>
   -O, --options=KEY=VALUE[,KEY=VALUE...]   Additional rendering backend options
   -h, --help                               print help
 ```
+The rendering is provided by a backend. Currently, two backends are available (the `-b` flag):
+
+- [CSSBox backend](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-render-cssbox) (default) - a simple built-in backend that supports both HTML+CSS and PDF documents.
+- [Puppeteer backend](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-render-puppeteer) - a full-featured Chromium-based backend with JavaScript support.
+
+Additional options (the `-O` flag) are backend-specific. See the documentation of the individual backends for installation notes and options.
 
 ### SEGMENT
 Performs segmentation on a previously obtained page. This command must be preceded by a `RENDER` or `LOAD` command that creates the page to perform segmentation on.
@@ -126,8 +132,15 @@ SEGMENT [OPTIONS]
   -h, --help
 ```
 
+Currently, the following segmentation methods are available (the `-m` flag):
+
+- [VIPS](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-vips) - Vision-based page segmentation
+- [BCS](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-bcs) - Block clustering segmentation 
+
+Additional options (the `-O` flag) are method-specific. See the documentation of the individual segmentation algorithms for configurable options.
+
 ### EXPORT
-Exports the last created artifact (page or area tree)
+Exports the last artifact created by the previous commands: the page (for rendering) or area tree (for segmentation).
 
 ```
 EXPORT [OPTIONS]
@@ -138,7 +151,12 @@ EXPORT [OPTIONS]
   -h, --help               print help
 ```
 
-When no output file is specified, standard output is used.
+When no output file is specified, standard output is used. The output formats are the following:
+
+- `xml` - a xml description of the page or area tree
+- `turtle` - a Resource description framework (RDF) description of the page or area tree serialized using the Turtle format
+- `png` - a graphical representation of the page. A screenshot of the page will be used when provided by the rendering backend. Otherwise, an approximate graphical representation of the individual boxes will be rendered based on their internal representation. For area trees, the detected area boundaries are included.
+- `pngi` - the same as `png` except that the internal representation is always used instead of the screenshot.
 
 ### USE
 Opens a repository for loading or storing artifacts. This command must be used before using the `LIST`, `LOAD` or `STORE` commands.
@@ -147,6 +165,8 @@ Opens a repository for loading or storing artifacts. This command must be used b
 USE <repositoryType>
       <repositoryType>   Repository type: local, http
 ```
+
+`local` repository type means a local repository on the local filesystem. `http` means a remote [RDF4J Server](https://rdf4j.org/documentation/tools/server-workbench/) accessible via HTTP. The connection parameters for both repository types are configured in the `config.properties` file (see [[ Configuration | Installation#configuration ]]).
 
 ### LIST
 Lists the repository contents: the stored artifacts, their IRIs and types.
