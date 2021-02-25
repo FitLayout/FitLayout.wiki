@@ -16,7 +16,7 @@ For the docker container, get the `fitlayout.sh` script according to the [config
 
 ## Commands
 
-The CLI tool understands a small set of commands such as `RENDER` for rendering the page, `SEGMENT` for performing page segmentation or `EXPORT` for exporting the result.
+The CLI tool understands a small set of commands such as `RENDER` for rendering the page, `SEGMENT` for performing page segmentation or `EXPORT` for exporting the result. Typically, multiple commands can be used in a chain where each command operates on the results of the previous ones. Several examples are given below. See the [[command reference | Command-line-Interface#command-reference]] for a complete list o of commands.
 
 ## Usage examples
 
@@ -93,3 +93,5 @@ Retrieve an artifact (e.g. a page), perform segmentation and store the obtained 
     SEGMENT -m bcs \
     STORE
 ```
+## Command reference
+
