@@ -95,3 +95,77 @@ Retrieve an artifact (e.g. a page), perform segmentation and store the obtained 
 ```
 ## Command reference
 
+[[ RENDER | Command-line-Interface#render ]]   Renders a page \
+[[ SEGMENT | Command-line-Interface#segment ]]  Performs segmentation on a page \
+[[ EXPORT | Command-line-Interface#export ]]   Exports the last created artifact (page or area tree) \
+[[ USE | Command-line-Interface#use ]]      Opens a repository for loading or storing artifacts \
+[[ LIST | Command-line-Interface#list ]]     Lists the repository contents \
+[[ LOAD | Command-line-Interface#load ]]     Loads an artifact from the repository \
+[[ STORE | Command-line-Interface#store ]]    Stores an artifact to the repository
+
+### RENDER
+Renders a page.
+
+```
+RENDER [OPTIONS] <url>
+      <url>                                Input page URL
+  -W, --width=width                        Browser window width in pixels (1200)
+  -H, --height=height                      Browser window height in pixels (800)
+  -b, --backend=backend_name               The backend to use: cssbox, puppeteer (cssbox)
+  -O, --options=KEY=VALUE[,KEY=VALUE...]   Additional rendering backend options
+  -h, --help                               print help
+```
+
+### SEGMENT
+Performs segmentation on a previously obtained page. This command must be preceded by a `RENDER` or `LOAD` command that creates the page to perform segmentation on.
+
+```
+SEGMENT [OPTIONS]
+  -m, --method=<method>                    Segmentation method: vips, bcs (vips)
+  -O, --options=KEY=VALUE[,KEY=VALUE...]   Segmentation method options
+  -h, --help
+```
+
+### EXPORT
+Exports the last created artifact (page or area tree)
+
+```
+EXPORT [OPTIONS]
+  -o, --output-file=path   output file path
+  -f, --format=format      Output format: xml, turtle, html, png, pngi (xml). png uses a
+                             screenshot provided by the renderer (if available), pngi
+                             draws the internal page representation.
+  -h, --help               print help
+```
+
+When no output file is specified, standard output is used.
+
+### USE
+Opens a repository for loading or storing artifacts. This command must be used before using the `LIST`, `LOAD` or `STORE` commands.
+
+```
+USE <repositoryType>
+      <repositoryType>   Repository type: local, http
+```
+
+### LIST
+Lists the repository contents: the stored artifacts, their IRIs and types.
+
+```
+LIST
+```
+
+### LOAD
+Loads an artifact from the repository. The artifacts are identified by their IRIs.
+
+```
+LOAD iri
+      iri   Artifact IRI
+```
+
+### STORE
+Stores an artifact to the repository. The artifacts are identified by their IRIs.
+
+```
+STORE
+```
