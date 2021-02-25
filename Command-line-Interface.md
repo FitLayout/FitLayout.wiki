@@ -20,6 +20,10 @@ The CLI tool understands a small set of commands such as `RENDER` for rendering 
 
 ## Usage examples
 
+[[Online rendering a segmentation | Command-line-Interface#online-rendering-and-segmentation ]] | [[Using the artifact repository | Command-line-Interface#using-the-artifact-repository ]]
+
+### Online rendering and segmentation
+
 Render a page using the puppeteer backend and export the model to a XML file:
 
 ```
@@ -48,3 +52,44 @@ Render a page using the cssbox backend, store a screenshot, perform segmentation
     EXPORT -f turtle
 ```
 
+### Using the artifact repository
+
+The *artifact repository*, i.e. internal storage can be used for storing the artifacts (rendered pages, segmentation area trees, etc.) for further processing. It allows for example re-using a single rendered page for multiple segmentation experiments with different methods and their parameters or post-processing the obtained area trees. The storage may be *local* or remote via *http*. The `USE`, `LIST`, `LOAD` and `STORE` commands are used for working with the repository.
+
+Render a page and store it in a repository
+
+```
+./fitlayout.sh \
+    RENDER -b cssbox http://cssbox.sf.net \
+    USE local \
+    STORE
+```
+
+List stored artifacts
+
+```
+./fitlayout.sh \
+    USE local \
+    LIST
+```
+
+Retrieve an artifact (e.g. a page), perform segmentation and export to XML:
+
+```
+./fitlayout.sh \
+    USE local \
+    LOAD http://fitlayout.github.io/resource/art1 \
+    SEGMENT -m bcs \
+    EXPORT -f png -o /tmp/segments.png \
+    EXPORT -f turtle
+```
+
+Retrieve an artifact (e.g. a page), perform segmentation and store the obtained area tree:
+
+```
+./fitlayout.sh \
+    USE local \
+    LOAD http://fitlayout.github.io/resource/art1 \
+    SEGMENT -m bcs \
+    STORE
+```
