@@ -26,3 +26,19 @@ In addition to the defined Java interfaces (see the [cz.vutbr.fit.layout.model](
 ```
 MILIČKA Martin and BURGET Radek. Information Extraction from Web Sources based on Multi-aspect Content Analysis. In: Semantic Web Evaluation Challenges, SemWebEval 2015 at ESWC 2015. Communications in Computer and Information Science, vol. 2015. Portorož: Springer International Publishing, 2015, pp. 81-92. ISBN 978-3-319-25517-0. ISSN 1865-0929.
 ```
+
+## Artifact services
+The artifact services are separate Java modules that produce artifacts of a given type (optionally by consuming a source artifact of another type). In Java API, they are represented by the [ArtifactService](http://fitlayout.github.io/api/latest/cz.vutbr.fit.layout.core/cz/vutbr/fit/layout/api/ArtifactService.html) interface.
+
+### Identification and parameters
+Each service has a unique string identifier and defines a set of input parameters of different types. The service identifier may be used for the service invocation and it is also stored with each created artifact. The input parameters and their types are defined for each service and are available in the documentation of the individual services. Their values must be specified before invoking the artifact service.
+
+### Existing artifact services
+The most important artifact services include the following:
+
+- Rendering backend implementation: [FitLayout.CSSBox](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-render-cssbox), [FitLayout.Puppeteer](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-render-puppeteer)
+- Segmentation methods: [FitLayout.BCS](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-bcs), [FitLayout.VIPS](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-vips), [FitLayout.Grouping](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-base)
+- Box tree post-processing: [FitLayout.VisualBoxTree](http://fitlayout.github.io/api/latest/cz.vutbr.fit.layout.core/cz/vutbr/fit/layout/provider/VisualBoxTreeProvider.html)
+- Area tree post-processing: [Fitlayout.ApplyOperators](http://fitlayout.github.io/api/latest/cz.vutbr.fit.layout.core/cz/vutbr/fit/layout/provider/OperatorApplicationProvider.html)
+
+
