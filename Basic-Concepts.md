@@ -7,6 +7,12 @@ Artifacts represent any product of page analysis. In Java API, the artifact is d
 
 ### Identification
 
+Each artifact has a unique identifier which is an IRI (Internationalized Resource Identifier). In most cases, the IRI has the form of URL with a `http://fitlayout.github.io/resource/` prefix (such as `http://fitlayout.github.io/resource/art261`) but different formats may be used in special situations. Note that the IRI is used as an internal identifier only; don't expect to find anything on the web under that URL.
+
+In addition, each artifact may have a *parent artifact* that is also identified by its IRI.
+
+Finally, each artifact has a *type* that is also an IRI that points to the corresponding concept in the [FitLayout ontology](https://github.com/FitLayout/FitLayout.github.io/tree/main/ontology) (see the artifact types below).
+
 ### Artifact types
 
 Several types of artifacts are supported currently:
@@ -15,7 +21,7 @@ Several types of artifacts are supported currently:
 - [AreaTree](http://fitlayout.github.io/api/latest/cz.vutbr.fit.layout.core/cz/vutbr/fit/layout/model/AreaTree.html) - represents the result of page segmentation. It is created by the page segmentation methods from a rendered page, or by post-processing another area tree. It holds a tree of [visual areas](http://fitlayout.github.io/api/latest/cz.vutbr.fit.layout.core/cz/vutbr/fit/layout/model/Area.html) that correspond to the visual blocks detected in the page. The tree represents the visual block nesting. For the segmentation methods that use a flat model (such as BCS), the tree has two levels only (an artificial root node and the leaf nodes).
 - [LogicalAreaTree](http://fitlayout.github.io/api/latest/cz.vutbr.fit.layout.core/cz/vutbr/fit/layout/model/LogicalAreaTree.html) - represents the result of a logical interpretation of an area tree. It consists of [logical areas](http://fitlayout.github.io/api/latest/cz.vutbr.fit.layout.core/cz/vutbr/fit/layout/model/LogicalArea.html) that represent a set of visual areas. Their relationships represent any logical relationship between the areas depending on the purpose of the tree and the method of its extraction.
 
-In addition to the defined Java interfaces (see the [cz.vutbr.fit.layout.model](http://fitlayout.github.io/api/latest/cz.vutbr.fit.layout.core/cz/vutbr/fit/layout/model/package-summary.html) package for a complete overview), the artifacts and their types are described by a set of [ontologies](https://github.com/FitLayout/FitLayout.github.io/tree/main/ontology) that are later used as vocabularies for their RDF representation (see [[Artifact repository | artifact-repository]]. The details of the artifacts, their relationships and ontological representation have been described in the following [publication](https://link.springer.com/chapter/10.1007/978-3-319-25518-7_7):
+In addition to the defined Java interfaces (see the [cz.vutbr.fit.layout.model](http://fitlayout.github.io/api/latest/cz.vutbr.fit.layout.core/cz/vutbr/fit/layout/model/package-summary.html) package for a complete overview), the artifacts and their types are described by a set of [ontologies](https://github.com/FitLayout/FitLayout.github.io/tree/main/ontology) that are later used as vocabularies for their RDF representation (see [[Artifact repository | artifact-repository]]). The details of the artifacts, their relationships and ontological representation have been described in the following [publication](https://link.springer.com/chapter/10.1007/978-3-319-25518-7_7):
 
 ```
 MILIČKA Martin and BURGET Radek. Information Extraction from Web Sources based on Multi-aspect Content Analysis. In: Semantic Web Evaluation Challenges, SemWebEval 2015 at ESWC 2015. Communications in Computer and Information Science, vol. 2015. Portorož: Springer International Publishing, 2015, pp. 81-92. ISBN 978-3-319-25517-0. ISSN 1865-0929.
