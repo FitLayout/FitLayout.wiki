@@ -20,7 +20,7 @@ The CLI tool understands a small set of commands such as `RENDER` for rendering 
 
 ## Usage examples
 
-[[Online rendering a segmentation | Command-line-Interface#online-rendering-and-segmentation ]] | [[Using the artifact repository | Command-line-Interface#using-the-artifact-repository ]]
+[[Online rendering a segmentation | Command-line-Interface#online-rendering-and-segmentation ]] | [[Using the artifact repository | Command-line-Interface#using-the-artifact-repository ]] | [[Querying the artifact repository | Command-line-Interface#querying-the-artifact-repository ]]
 
 ### Online rendering and segmentation
 
@@ -93,6 +93,38 @@ Retrieve an artifact (e.g. a page), perform segmentation and store the obtained 
     SEGMENT -m bcs \
     STORE
 ```
+
+### Querying the artifact repository
+
+SPARQL `SELECT` queries may be executed on top of the repository using the `QUERY` command. The result is a CSV file.
+
+**Example:** Render a page, select all boxes directly containing text, and print their font sizes and text content.
+
+The SPARQL query (`query.sparql`):
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX box: <http://fitlayout.github.io/ontology/render.owl#>
+
+SELECT ?box ?fsize ?text WHERE {  
+  ?box rdf:type box:Box . 
+  ?box box:fontSize ?fsize .
+  ?box box:hasText ?text
+}
+```
+
+Command line:
+
+```
+./fitlayout.sh \
+    RENDER -b cssbox http://cssbox.sf.net \
+    USE local \
+    STORE \
+    QUERY -i query.sparql -o results.csv
+```
+
+The results will be saved to `results.csv`.
+
+
 ## Command reference
 
 [[ RENDER | Command-line-Interface#render ]]   Renders a page \
@@ -191,7 +223,7 @@ STORE
 ```
 
 ### QUERY
-Executes a SPARQL SELECT query over the repository and produces a CSV result.
+Executes a SPARQL SELECT query on top of the repository and produces a CSV result.
 
 ```
 QUERY [OPTIONS]
