@@ -189,3 +189,15 @@ Stores an artifact to the repository. The artifacts are identified by their IRIs
 ```
 STORE
 ```
+
+### QUERY
+Executes a SPARQL SELECT query over the repository and produces a CSV result.
+
+```
+QUERY [OPTIONS]
+  -q, --query=query        SPARQL query string
+  -i, --input-file=path    SPARQL input file path
+  -o, --output-file=path   output file path
+  -h, --help               print help
+```
+The repository must be previously opened using the USE command. The SPARQL query must be specified either by the `-q` or the `-i` option. When output path is not specified, the result is printed to stdout.
