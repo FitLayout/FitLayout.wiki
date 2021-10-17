@@ -4,6 +4,22 @@
 
 For using FitLayout as it is for web page rendering, segmenation and storage, the easiest way is to use the available [docker images](https://github.com/FitLayout/docker-images). For a command-line interface, use the [CLI docker image](https://github.com/FitLayout/docker-images/tree/main/fitlayout-cli).
 
+## Maven Artifacts
+
+When using FitLayout in your Java applications, the easiest way is to include the the artifacts available on Maven Cental in your project. For including all artifacts, simply add the following dependency to your `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>cz.vutbr.fit.layout</groupId>
+    <artifactId>fitlayout-all</artifactId>
+    <version>${fitlayout.version}</version>
+    <type>pom</type>
+</dependency>
+```
+
+Alternatively, the [individual maven artifacts](https://search.maven.org/search?q=g:cz.vutbr.fit.layout) may be added separately.
+
+
 ## Building from Source
 
 FitLayout may be compiled using maven:
