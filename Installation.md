@@ -4,16 +4,13 @@
 
 For using FitLayout as it is for web page rendering, segmenation and storage, the easiest way is to use the available [docker images](https://github.com/FitLayout/docker-images). For a command-line interface, use the [CLI docker image](https://github.com/FitLayout/docker-images/tree/main/fitlayout-cli).
 
-## Compilation from Source
+## Building from Source
 
-FitLayout may be compiled using maven. It requires a non-standard rdf4j dependency which is provided in the `lib` folder. The following steps should be sufficient for compiling:
+FitLayout may be compiled using maven:
 
 ```bash
 git clone https://github.com/FitLayout/FitLayout.git
 cd FitLayout
-cd lib
-./install.sh
-cd ..
 mvn -DskipTests clean package install
 ```
 
