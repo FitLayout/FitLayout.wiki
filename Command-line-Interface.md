@@ -108,7 +108,7 @@ PREFIX box: <http://fitlayout.github.io/ontology/render.owl#>
 SELECT ?box ?fsize ?text WHERE {  
   ?box rdf:type box:Box . 
   ?box box:fontSize ?fsize .
-  ?box box:hasText ?text
+  ?box box:text ?text
 }
 ```
 
