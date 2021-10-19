@@ -30,7 +30,13 @@ cd FitLayout
 mvn -DskipTests clean package install
 ```
 
-After this, all the maven artifacts should have been installed and moreover a runnable CLI tool should be available under `fitlayout-tools/target/FitLayout.jar`.
+After this, all the maven artifacts should have been installed. For building the runnable tools use
+
+```bash
+mvn -P assembly package
+```
+
+The runnable CLI tool should be then available under `fitlayout-tools/target/FitLayout.jar`.
 
 Note that for using the Chromium-based (puppeteer) renderer, the backend must be installed separately (see  [fitlayout-puppeteer](https://github.com/FitLayout/fitlayout-puppeteer)).
 
