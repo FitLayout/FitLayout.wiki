@@ -49,13 +49,52 @@ AreaTree atree = vips.createAreaTree(page);
 The available segmentation methods include VIPS ([VipsProvider](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/vips/VipsProvider.html)), BCS ([BCSProvider](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/bcs/BCSProvider.html)) and the basic algorithm ([BasicSegmProvider](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/segm/BasicSegmProvider.html)) that simply selects the visually separated boxes from the page and represents them as separate visual areas.
 
 
-## Artifact Storage
+## Artifact Repository
+An artifact repository stores the artifacts for further processing. It implements the [ArtifactRepository](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/api/ArtifactRepository.html) interface. Its basic implementation is the [DefaultArtifactRepository](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/impl/DefaultArtifactRepository.html) that provides a simple in-memory storage based on `HashMap`.
 
-[artifact repository](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/api/ArtifactRepository.html)
-TBD
+For more complex use cases, an RDF-based storage is available as the [RDFArtifactRepository](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/rdf/RDFArtifactRepository.html) that stores the RDF representation of each artifact using the [[FitLayout ontology | FitLayout-Ontology ]]. This allows integrating the artifacts with other RDF data sets, querying using the SPARQL language and much more. The storage implementation is based on [RDF4J](https://rdf4j.org/) and it supports the following storages:
+
+- In-memory RDF storage
+- Native RDF storage in a local filesystem
+- Remote storage on a [RDF4J server](https://rdf4j.org/documentation/tools/server-workbench/) via HTTP.
+
+The following example creates an in-memory RDF storage, stores a rendered page in the storage and executes s SPARQL query to find all boxes and their properties:
+
+```java
+// setup an RDF repository
+// in-memory storage with no persistence
+var repository = RDFArtifactRepository.createMemory(null);
+
+// store the page in the repository (includes assigning a new IRI to the page)
+repository.addArtifact(page);
+System.out.println("Page IRI: " + page.getIri());
+
+// the SPARQL query - get all boxes, their font size and text
+String queryString = "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n"
+        + "PREFIX box: <http://fitlayout.github.io/ontology/render.owl#>\n"
+        + "\n"
+        + "SELECT ?box ?fsize ?text WHERE {  \n"
+        + "  ?box rdf:type box:Box . \n"
+        + "  ?box box:fontSize ?fsize .\n"
+        + "  ?box box:text ?text\n"
+        + "}";
+
+// execute the query and print the results using the RDF4J API
+// see https://rdf4j.org/documentation/programming/repository/#querying-a-repository
+try (RepositoryConnection conn = repository.getStorage().getConnection()) {
+    TupleQuery tupleQuery = conn.prepareTupleQuery(queryString);
+    try (TupleQueryResult result = tupleQuery.evaluate()) {
+        while (result.hasNext()) { // iterate over the result
+            // do something with the tuples
+            // ...
+        }
+    }
+}
+```
+
+See [RDFStorageSPARQL](https://github.com/FitLayout/Demos/blob/main/src/main/java/cz/vutbr/fit/layout/demo/rdf/RDFStorageSPARQL.java) for a more complex example of a storage.
 
 ## Web Document Processing Workflow
 
-In Java API, all the service that produce or consume an artifacts implement the [ArtifactService](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/api/ArtifactService.html) interface.
+In Java API, all the services that produce or consume an artifacts implement the [ArtifactService](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/api/ArtifactService.html) interface.
 
-TBD
