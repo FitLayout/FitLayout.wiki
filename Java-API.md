@@ -1,4 +1,4 @@
-# Java API
+# FitLayout Java API
 
 The FitLayout Java API can be used for implementing Java applications and algoritms that operate on the artifacts, i.e. the rendered pages or the derived artifacts such as area trees.
 
