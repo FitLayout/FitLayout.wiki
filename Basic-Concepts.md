@@ -2,6 +2,12 @@
 
 FitLayout assumes input document processing in multiple steps that include rendering, segmentation, post-processing and other analytical steps. The result of each steps is represented by a created *artifact* that can have multiple types. The individual steps are implemented by *artifact services*. The created artifacts may be stored in the *artifact repository* so that they can be re-used by several analytical steps.
 
+The creation and further operations with the artifacts may be performed by different means:
+
+- In Java applications using the FitLayout [[Java API | Java-API]]
+- In a platform-independent way using a [[command-line interface | Command-line-Interface]] or a server with a [[REST API | REST-API]].
+
+
 ## Artifacts
 Artifacts represent any product of page analysis. In Java API, the artifact is defined by the [Artifact](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/Artifact.html) interface. An artifact is always created by an *artifact service* and can be created from scratch (e.g. by rendering a page given its URL) or derived from a *parent artifact* as for example segmenting an already rendered page by a segmentation algorithm. This allows to create an *artifact tree* with a root artifact (typically a page) that contains derived artifacts.
 
