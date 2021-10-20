@@ -92,7 +92,7 @@ try (RepositoryConnection conn = repository.getStorage().getConnection()) {
 }
 ```
 
-See [RDFStorageSPARQL](https://github.com/FitLayout/Demos/blob/main/src/main/java/cz/vutbr/fit/layout/demo/rdf/RDFStorageSPARQL.java) for a more complex example of a storage.
+See [RDFStorageSPARQL](https://github.com/FitLayout/Demos/blob/main/src/main/java/cz/vutbr/fit/layout/demo/rdf/RDFStorageSPARQL.java) for a more complex example of a storage application.
 
 ## Web Document Processing Workflow
 
