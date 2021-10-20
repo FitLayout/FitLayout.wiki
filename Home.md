@@ -1,12 +1,13 @@
 # FitLayout/2 - Web Page Analysis Framework
 (c) 2015-2021 Radek Burget (burgetr@fit.vutbr.cz)
 
-FitLayout/2 is an extensible Java framework for web document rendering, modeling and analysis. It provides the following important features:
+FitLayout/2 is an extensible framework for creating applications and algorithms that analyze rendered web documents. It simplifies and automates the tasks related to web document rendering, modeling and analysis. Its main features include the following:
 
-- A unified Java API for representing rendered pages and their contents, page segmentation results and other related artifacts
-- A workflow for processing the documents from their rendering through segmentation, post-processing, annotation and other analytical steps up to the storage of the results and export to different formats
-- Implementation of different page rendering backends and page segmentation methods
-- Ontology-based RDF representation of the documents and their storage.
+- A unified Java API for representing rendered pages and their contents, page segmentation results and other related artifacts.
+- Easy integration with non-Java applications via the command-line interface (CLI) or a web API (REST).
+- A workflow for processing the documents from their rendering through segmentation, post-processing, annotation and other analytical steps up to the storage of the results and export to different formats.
+- Implementation of different page rendering backends (including a Chromium backend) and page segmentation methods.
+- Ontology-based RDF representation of the documents, their storage and querying.
 
 ## Table of Contents
 
