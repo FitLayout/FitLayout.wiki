@@ -4,20 +4,13 @@ FitLayout assumes input document processing in multiple steps that include rende
 
 The creation and further operations with the artifacts may be performed by different means:
 
-- In Java applications using the FitLayout [[Java API | Java-API]]
+- In Java applications using the FitLayout [[Java API | Java-API]].
 - In a platform-independent way using a [[command-line interface | Command-line-Interface]] or a server with a [[REST API | REST-API]].
 
+Here, we describe the basic concepts that are common for all the usage means.
 
 ## Artifacts
-Artifacts represent any product of page analysis. In Java API, the artifact is defined by the [Artifact](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/Artifact.html) interface. An artifact is always created by an *artifact service* and can be created from scratch (e.g. by rendering a page given its URL) or derived from a *parent artifact* as for example segmenting an already rendered page by a segmentation algorithm. This allows to create an *artifact tree* with a root artifact (typically a page) that contains derived artifacts.
-
-### Identification
-
-Each artifact has a unique identifier which is an IRI (Internationalized Resource Identifier). In most cases, the IRI has the form of URL with a `http://fitlayout.github.io/resource/` prefix (such as `http://fitlayout.github.io/resource/art261`) but different formats may be used in special situations. Note that the IRI is used as an internal identifier only; don't expect to find anything on the web under that URL.
-
-In addition, each artifact may have a *parent artifact* that is also identified by its IRI.
-
-Finally, each artifact has a *type* that is also an IRI that points to the corresponding concept in the [FitLayout ontology](https://github.com/FitLayout/FitLayout.github.io/tree/main/ontology) (see the artifact types below).
+Artifacts represent any product of page analysis: a rendered page, result of page segmentation, etc. An artifact is always created by an *artifact service* and can be created from scratch (e.g. by rendering a page given its URL) or derived from a *parent artifact* as for example segmenting an already rendered page by a segmentation algorithm. This allows to create an *artifact tree* with a root artifact (typically a page) that contains derived artifacts obtained as the result of analysis of their parent artifact.
 
 ### Artifact types
 
@@ -56,3 +49,10 @@ For more complex use cases, a RDF-based storage is available as the [RDFArtifact
 - Native RDF storage in a local filesystem
 - Remote storage on a [RDF4J server](https://rdf4j.org/documentation/tools/server-workbench/) via HTTP.
 
+### Artifact Identification
+
+Within a storage, each artifact has a unique identifier which is an IRI (Internationalized Resource Identifier). In most cases, the IRI has the form of URL with a `http://fitlayout.github.io/resource/` prefix (such as `http://fitlayout.github.io/resource/art261`) but different formats may be used in special situations. Note that the IRI is used as an internal identifier only; don't expect to find anything on the web under that URL.
+
+In addition, each artifact may have a *parent artifact* that is also identified by its IRI.
+
+Finally, each artifact has a *type* that is also an IRI that points to the corresponding concept in the [FitLayout ontology](https://github.com/FitLayout/FitLayout.github.io/tree/main/ontology) (see the artifact types listed above).
