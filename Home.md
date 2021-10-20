@@ -16,6 +16,7 @@ FitLayout/2 is an extensible framework for creating applications and algorithms 
 - [[ Java API | Java-API ]]
 - [[ Command-line Interface | Command-line-Interface ]]
 - [[ REST API | REST-API ]]
+- [[ FitLayout Ontology | FitLayout-Ontology ]]
 
 ## Publication
 
