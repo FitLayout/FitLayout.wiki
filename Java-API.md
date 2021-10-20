@@ -2,6 +2,9 @@
 
 The FitLayout Java API can be used for implementing Java applications and algoritms that operate on the artifacts, i.e. the rendered pages or the derived artifacts such as area trees.
 
+See the separate [Demos](https://github.com/FitLayout/Demos) repository for examples that illustrate the concepts described below.
+
+
 ## Artifacts
 
 The artifacts are represented by the interfaces derived from a general [Artifact](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/Artifact.html) interface:
@@ -10,4 +13,20 @@ The artifacts are represented by the interfaces derived from a general [Artifact
 - [AreaTree](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/AreaTree.html) - represents the result of page segmentation. It is created by the page segmentation methods from a rendered page, or by post-processing another area tree. It holds a tree of [visual areas](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/Area.html) that correspond to the visual blocks detected in the page. The tree represents the visual block nesting. For the segmentation methods that use a flat model (such as BCS), the tree has two levels only (an artificial root node and the leaf nodes).
 - [LogicalAreaTree](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/LogicalAreaTree.html) - represents the result of a logical interpretation of an area tree. It consists of [logical areas](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/LogicalArea.html) that represent a set of visual areas. Their relationships represent any logical relationship between the areas depending on the purpose of the tree and the method of its extraction.
 - [ChunkSet](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/ChunkSet.html) - a list of [TextChunk](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/TextChunk.html) that have been extracted from the visual areas by different algorithms such as named entity recognition (NER). Each text chunk represents a rectangular area containing a continuous text string.
+
+## Page rendering
+
+A page is typically created by invoking a renderer:
+
+```java
+URL url = new URL("http://...");
+// setup the renderer: the source URL and preferred window width and height
+var renderer = new CSSBoxTreeProvider(url, 1200, 800);
+// change the renderer settings
+renderer.setIncludeScreenshot(false); // we don't need screen shot in this demo
+// perform page rendering
+Page page = renderer.getPage();
+```
+
+Currently there are two renderers available: [CSSBoxTreeProvider](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/cssbox/CSSBoxTreeProvider.html) that is based on a simple built-in CSSBox backend usable out of the box and [PuppeteerTreeProvider](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/puppeteer/PuppeteerTreeProvider.html) that uses a full-featured browser backend based on Chromium (it requires some [additional setup](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-render-puppeteer)).
 
