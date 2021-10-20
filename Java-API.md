@@ -14,6 +14,8 @@ The artifacts are represented by the interfaces derived from a general [Artifact
 - [LogicalAreaTree](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/LogicalAreaTree.html) - represents the result of a logical interpretation of an area tree. It consists of [logical areas](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/LogicalArea.html) that represent a set of visual areas. Their relationships represent any logical relationship between the areas depending on the purpose of the tree and the method of its extraction.
 - [ChunkSet](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/ChunkSet.html) - a list of [TextChunk](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/TextChunk.html) that have been extracted from the visual areas by different algorithms such as named entity recognition (NER). Each text chunk represents a rectangular area containing a continuous text string.
 
+All the mentioned and other related data structures create the FitLayout data model, which is defined in the [cz.vutbr.fit.layout.model](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/package-summary.html) package.
+
 ## Page rendering
 
 A page is typically created by invoking a renderer:
