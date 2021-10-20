@@ -21,11 +21,7 @@ Several types of artifacts are supported currently:
 - **LogicalAreaTree** - represents the result of a logical interpretation of an area tree. It consists of *logical areas* that represent a set of visual areas. Their relationships represent any logical relationship between the areas depending on the purpose of the tree and the method of its extraction.
 - **Text Chunk Set** - a set of **text chunks** that have been extracted from the visual areas by different algorithms such as named entity recognition (NER). Each text chunk represents a rectangular area containing a continuous text string.
 
-In addition to the defined Java interfaces (see the [cz.vutbr.fit.layout.model](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/package-summary.html) package for a complete overview), the artifacts and their types are described by a set of [ontologies](https://github.com/FitLayout/FitLayout.github.io/tree/main/ontology) that are later used as vocabularies for their RDF representation (see [[Artifact repository | Basic-Concepts#artifact-repository]]). The details of the artifacts, their relationships and ontological representation have been described in the following [publication](https://link.springer.com/chapter/10.1007/978-3-319-25518-7_7):
-
-```
-MILIČKA Martin and BURGET Radek. Information Extraction from Web Sources based on Multi-aspect Content Analysis. In: Semantic Web Evaluation Challenges, SemWebEval 2015 at ESWC 2015. Communications in Computer and Information Science, vol. 2015. Portorož: Springer International Publishing, 2015, pp. 81-92. ISBN 978-3-319-25517-0. ISSN 1865-0929.
-```
+FitLayout defines a data model for representing the artifacts. It consists of a set of related data structures that are defined as Java interfaces (see the [cz.vutbr.fit.layout.model](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/package-summary.html)) as well as a platform-independent [[Ontological model | FitLayout-Ontology ]]. It allows to create RDF-based descriptions of the obtained artifacts that can be later stored in an [[Artifact repository | Basic-Concepts#artifact-repository]], queried and/or serialized and transferred among multiple services.
 
 ## Artifact services
 The artifact services are separate modules that produce artifacts of a given type (optionally by consuming a source artifact of another type). Each service has its unique identifier that allows to invoke it via any means listed above.
