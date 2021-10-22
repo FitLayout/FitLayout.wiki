@@ -96,5 +96,10 @@ See [RDFStorageSPARQL](https://github.com/FitLayout/Demos/blob/main/src/main/jav
 
 ## Web Document Processing Workflow
 
-In Java API, all the services that produce or consume an artifacts implement the [ArtifactService](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/api/ArtifactService.html) interface.
+In Java API, all the services that produce or consume an artifacts implement the [ArtifactService](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/api/ArtifactService.html) interface. This allows to create flexible document processing workflows that involve the activation of different services with different parameters, which should be separated from the actual Java code. 
+
+For implementing dynamic workflows, a [ServiceManager](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/api/ServiceManager.html) is available that puts together a set of services that may be used identified by their IRIs and a configured artifact repository that may be used for storing the artifacts produced by the individual steps.
+
+See the [workflow demos](https://github.com/FitLayout/Demos/tree/main/src/main/java/cz/vutbr/fit/layout/demo/workflow) for an example usage.
+
 
