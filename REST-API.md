@@ -19,10 +19,10 @@ mvn clean package
 
 The compiled application can be found in `FitLayoutWebService/targer/fitlayout-web.war` and it is ready for deployment on a server.
 
-Alternatively, a standalone all-in-one server with an embedded Payara-micro server can be built using
+Additionally, a standalone all-in-one server with an embedded Payara-micro server can be built using
 
 ```bash
-cd FitLayoutWebServuce
+cd FitLayoutWebService
 mvn payara-micro:bundle
 ```
 
