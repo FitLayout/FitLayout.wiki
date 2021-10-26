@@ -60,19 +60,25 @@ Property | Description
 ---------| -------------
 `fitlayout.rdf.path` | The path used for the *local* repository (the [USE local](https://github.com/FitLayout/FitLayout/wiki/Command-line-Interface#use) command).
 `fitlayout.rdf.server` | The remote RDF4J server endpoint used by the [USE http](https://github.com/FitLayout/FitLayout/wiki/Command-line-Interface#use) command.
-`fitlayout.rdf.repository` | The remote repository name used by the `USE http` command.
+`fitlayout.rdf.repository` | The remote RDF repository name used by the `USE http` command.
 
 
-**FitLayout Server** (example files: [multi-repository mode](https://github.com/FitLayout/FitLayoutWeb/blob/main/FitLayoutWebService/src/main/resources/META-INF/microprofile-config-multi.properties), [single repository mode](https://github.com/FitLayout/FitLayoutWeb/blob/main/FitLayoutWebService/src/main/resources/META-INF/microprofile-config-single.properties)
+**FitLayout Server** (example files: [multi-repository mode](https://github.com/FitLayout/FitLayoutWeb/blob/main/FitLayoutWebService/src/main/resources/META-INF/microprofile-config-multi.properties), [single repository mode](https://github.com/FitLayout/FitLayoutWeb/blob/main/FitLayoutWebService/src/main/resources/META-INF/microprofile-config-single.properties))
 
 Property | Description
 ---------| -------------
-`fitlayout.rdf.storage` | | 
-`fitlayout.rdf.path` | |
-`fitlayout.auth.guestEnabled` | |
-`fitlayout.smtp.host` | |
-`fitlayout.smtp.port` | |
-`fitlayout.smtp.username` | |
-`fitlayout.smtp.password` | |
-`fitlayout.mail.sender` | |
-`fitlayout.repository.url` | |
+`fitlayout.rdf.storage` | RDF storage mode: `memory` - in-memory repository, `native` - local filesystem native repository, `http` - remote RDF4J repository over HTTP, `multi` - multi-repository mode (users may create multiple repositories, local filesystem storage)
+`fitlayout.rdf.path` | Local filesystem path used by the storage (all except `http`)
+`fitlayout.rdf.server` | The remote RDF4J server endpoint used by the `http` storage mode.
+`fitlayout.rdf.repository` | The remote RDF repository name used by the `http` storage mode.
+`fitlayout.auth.guestEnabled` | Allow unauthenticated users to use the API (`true` or `false`)
+
+** Mailer settings ** (used in multi-repository mode for e-mailing the repository reminders to their owners)
+Property | Description
+---------| -------------
+`fitlayout.smtp.host` | SMTP host
+`fitlayout.smtp.port` | SMTP port
+`fitlayout.smtp.username` | SMTP username (when SMTP authentication is used, optional)
+`fitlayout.smtp.password` | SMTP password (when SMTP authentication is used, optional)
+`fitlayout.mail.sender` | The e-mail address used in the From: field of the e-mail reminders
+`fitlayout.repository.url` | The URL prefix to be used for creating links to repositories in the e-mail reminders.
