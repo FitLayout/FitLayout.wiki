@@ -4,8 +4,8 @@ The REST API is implemented as a part of the [FitLayoutWeb](https://github.com/F
 
 ## API documentation
 
-[REST endpoint documentation](https://github.com/FitLayout/FitLayout.github.io/blob/main/restapi/README.md)
-([HTML version](http://fitlayout.github.io/restapi/)).
+**[REST endpoint documentation](https://github.com/FitLayout/FitLayout.github.io/blob/main/restapi/README.md)**
+([HTML version](http://fitlayout.github.io/restapi/)) ([openapi.yaml](http://fitlayout.github.io/restapi/openapi.yaml))
 
 ## Installation
 
