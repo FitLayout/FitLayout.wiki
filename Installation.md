@@ -42,7 +42,9 @@ Note that for using the Chromium-based (puppeteer) renderer, the backend must be
 
 ## Configuration
 
-For using the RDF storage and the puppeteer renderer, some parametres need to be configured using the Java properties. The CLI tool tries to find these properties in a `config.properties` file located in the current working directory. Alternatively, they may be configured via the java command line (the `-D` option). See the [example configuration file](https://github.com/FitLayout/FitLayout/blob/main/fitlayout-tools/config.properties) for a list of the most important properties.
+For using the RDF storage and the puppeteer renderer, some parametres need to be configured using the Java properties. The [CLI tool](https://github.com/FitLayout/FitLayout/wiki/Command-line-Interface) tries to find these properties in a `config.properties` file located in the current working directory. For the [FitLayout server](https://github.com/FitLayout/FitLayout/wiki/REST-API), the config file may be specified using the `--systemproperties` switch. Alternatively (in both cases), they may be configured via the java command line (the `-D` option).
+
+The [server docker container](https://github.com/FitLayout/docker-images/tree/main/fitlayout-server) is trying to find the config file mounted externally to `/opt/config/config.properties`.
 
 ### Overview of Configuration Options
 
@@ -73,7 +75,7 @@ Property | Description
 `fitlayout.rdf.repository` | The remote RDF repository name used by the `http` storage mode.
 `fitlayout.auth.guestEnabled` | Allow unauthenticated users to use the API (`true` or `false`)
 
-** Mailer settings ** (used in multi-repository mode for e-mailing the repository reminders to their owners)
+**Mailer settings** (used in multi-repository mode for e-mailing the repository reminders to their owners)
 Property | Description
 ---------| -------------
 `fitlayout.smtp.host` | SMTP host
