@@ -48,25 +48,26 @@ For using the RDF storage and the puppeteer renderer, some parametres need to be
 
 **FitLayout core** (applies to CLI and server as well)
 
-Property | Default value | Description
----------| ------------- | -------------
-`fitlayout.puppeteer.backend` | *none* | Path to the configured [fitlayout-puppeteer](https://github.com/FitLayout/fitlayout-puppeteer) rendering backend.
-`fitlayout.puppeteer.workdir` |        | Chromium browser profile path. If not configured a temporary profile will be created for each execution. Set this to a fixed directory to preserve the browser configuration across the executions.
-`fitlayout.puppeteer.wrapper` |        | A wrapper that should be used for running the backend. This is intended for using `xvfb-run` for runnung Chromium in a virtual framebuffer.
+Property | Description
+---------| -------------
+`fitlayout.puppeteer.backend` | Path to the configured [fitlayout-puppeteer](https://github.com/FitLayout/fitlayout-puppeteer) rendering backend.
+`fitlayout.puppeteer.workdir` | Chromium browser profile path. If not configured a temporary profile will be created for each execution. Set this to a fixed directory to preserve the browser configuration across the executions.
+`fitlayout.puppeteer.wrapper` | A wrapper that should be used for running the backend. This is intended for using `xvfb-run` for runnung Chromium in a virtual framebuffer.
 
-**CLI tool** 
+**CLI tool** ([example config file](https://github.com/FitLayout/docker-images/blob/main/fitlayout-cli/config.properties))
 
-Property | Default value | Description
----------| ------------- | -------------
-`fitlayout.rdf.path` | |
-`fitlayout.rdf.server` | |
-`fitlayout.rdf.repository` | |
+Property | Description
+---------| -------------
+`fitlayout.rdf.path` | The path used for the *local* repository (the [USE local](https://github.com/FitLayout/FitLayout/wiki/Command-line-Interface#use) command).
+`fitlayout.rdf.server` | The remote RDF4J server endpoint used by the [USE http](https://github.com/FitLayout/FitLayout/wiki/Command-line-Interface#use) command.
+`fitlayout.rdf.repository` | The remote repository name used by the `USE http` command.
 
-**FitLayout Server**
 
-Property | Default value | Description
----------| ------------- | -------------
-`fitlayout.rdf.storage` | |
+**FitLayout Server** (example files: [multi-repository mode](https://github.com/FitLayout/FitLayoutWeb/blob/main/FitLayoutWebService/src/main/resources/META-INF/microprofile-config-multi.properties), [single repository mode](https://github.com/FitLayout/FitLayoutWeb/blob/main/FitLayoutWebService/src/main/resources/META-INF/microprofile-config-single.properties)
+
+Property | Description
+---------| -------------
+`fitlayout.rdf.storage` | | 
 `fitlayout.rdf.path` | |
 `fitlayout.auth.guestEnabled` | |
 `fitlayout.smtp.host` | |
