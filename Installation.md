@@ -44,7 +44,7 @@ Note that for using the Chromium-based (puppeteer) renderer, the backend must be
 
 For using the RDF storage and the puppeteer renderer, some parametres need to be configured using the Java properties. The [CLI tool](https://github.com/FitLayout/FitLayout/wiki/Command-line-Interface) tries to find these properties in a `config.properties` file located in the current working directory. For the [FitLayout server](https://github.com/FitLayout/FitLayout/wiki/REST-API), the config file may be specified using the `--systemproperties` switch. Alternatively (in both cases), they may be configured via the java command line (the `-D` option).
 
-The [server docker container](https://github.com/FitLayout/docker-images/tree/main/fitlayout-server) is trying to find the config file mounted externally to `/opt/config/config.properties`.
+The [server docker container](https://github.com/FitLayout/docker-images/tree/main/fitlayout-server) is trying to find the config file mounted externally to `/opt/config/config.properties`. If not found, a [default config file](https://github.com/FitLayout/docker-images/blob/main/fitlayout-server/config.properties) is used.
 
 ### Overview of Configuration Options
 
