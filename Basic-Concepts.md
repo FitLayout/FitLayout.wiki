@@ -41,7 +41,7 @@ The most important artifact services include the following:
 
 Each artifact has a serial form defined that is used for [exporting](https://github.com/FitLayout/FitLayout/wiki/Command-line-Interface#export), importing or storing the artifacts.
 
-FitLayout defines an [[Ontological model | FitLayout-Ontology ]] that to create RDF descriptions of the artifacts that may be later serialized to any RDF serialization format such as RDF/XML or Turtle.
+FitLayout defines an [[Ontological model | FitLayout-Ontology ]] that allows to create RDF descriptions of the artifacts that may be later serialized to any RDF serialization format such as RDF/XML or Turtle.
 
 Additionally, artifacts may be also serialized to XML or HTML documents or even PNG images.
 
@@ -60,4 +60,4 @@ Within a storage, each artifact has a unique identifier which is an IRI (Interna
 
 In addition, each artifact may have a *parent artifact* that is also identified by its IRI.
 
-Finally, each artifact has a *type* that is also an IRI that points to the corresponding concept in the [FitLayout ontology](http://fitlayout.github.io/ontology/) (see the artifact types listed above).
+Finally, each artifact has a *type* that is also an IRI that points to the corresponding concept in the [FitLayout ontology](http://fitlayout.github.io/ontology/fitlayout.html#Artifact) (see the artifact types listed above).
