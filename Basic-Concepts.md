@@ -52,4 +52,4 @@ Within a storage, each artifact has a unique identifier which is an IRI (Interna
 
 In addition, each artifact may have a *parent artifact* that is also identified by its IRI.
 
-Finally, each artifact has a *type* that is also an IRI that points to the corresponding concept in the [FitLayout ontology](https://github.com/FitLayout/FitLayout.github.io/tree/main/ontology) (see the artifact types listed above).
+Finally, each artifact has a *type* that is also an IRI that points to the corresponding concept in the [FitLayout ontology](http://fitlayout.github.io/ontology/) (see the artifact types listed above).
