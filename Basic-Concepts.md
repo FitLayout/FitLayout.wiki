@@ -21,7 +21,7 @@ Several types of artifacts are supported currently:
 - **LogicalAreaTree** - represents the result of a logical interpretation of an area tree. It consists of *logical areas* that represent a set of visual areas. Their relationships represent any logical relationship between the areas depending on the purpose of the tree and the method of its extraction.
 - **Text Chunk Set** - a set of **text chunks** that have been extracted from the visual areas by different algorithms such as named entity recognition (NER). Each text chunk represents a rectangular area containing a continuous text string.
 
-FitLayout defines a data model for representing the artifacts. It consists of a set of related data structures that are defined as Java interfaces (see the [cz.vutbr.fit.layout.model](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/package-summary.html)) as well as a platform-independent [[Ontological model | FitLayout-Ontology ]]. It allows to create RDF-based descriptions of the obtained artifacts that can be later stored in an [[Artifact repository | Basic-Concepts#artifact-repository]], queried and/or serialized and transferred among multiple services.
+FitLayout defines a data model for representing the artifacts. It consists of a set of related data structures that are defined as Java interfaces (see the [cz.vutbr.fit.layout.model](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/model/package-summary.html)) as well as a platform-independent [[Ontological model | FitLayout-Ontology ]]. It allows to create RDF-based descriptions of the obtained artifacts that can be later stored in an [[Artifact repository | Basic-Concepts#artifact-repository]], queried and/or [[serialized | Basic-Concepts#artifact-serialization]] and transferred among multiple services.
 
 ## Artifact services
 The artifact services are separate modules that produce artifacts of a given type (optionally by consuming a source artifact of another type). Each service has its unique identifier that allows to invoke it via any means listed above.
@@ -36,6 +36,14 @@ The most important artifact services include the following:
 - Segmentation methods: [FitLayout.BCS](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-bcs), [FitLayout.VIPS](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-vips), [FitLayout.BasicAreas](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-base)
 - Box tree post-processing: [FitLayout.VisualBoxTree](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/provider/VisualBoxTreeProvider.html)
 - Area tree post-processing: [Fitlayout.ApplyOperators](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/provider/OperatorApplicationProvider.html)
+
+## Artifact serialization
+
+Each artifact has a serial form defined that is used for [exporting](https://github.com/FitLayout/FitLayout/wiki/Command-line-Interface#export), importing or storing the artifacts.
+
+FitLayout defines an [[Ontological model | FitLayout-Ontology ]] that to create RDF descriptions of the artifacts that may be later serialized to any RDF serialization format such as RDF/XML or Turtle.
+
+Additionally, artifacts may be also serialized to XML or HTML documents or even PNG images.
 
 ## Artifact repository
 An artifact repository stores the artifacts for further processing. Its basic implementation is a [simple in-memory storage](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/impl/DefaultArtifactRepository.html) that is used for a temporary storage of created artifacts between the individual processing steps.
