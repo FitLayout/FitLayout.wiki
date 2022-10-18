@@ -32,7 +32,7 @@ In addition to its unique string identifier, each service defines a set of input
 ### Existing artifact services
 The most important artifact services include the following:
 
-- Rendering backend implementation: [FitLayout.CSSBox](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-render-cssbox), [FitLayout.Puppeteer](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-render-puppeteer)
+- Rendering backend implementation: [FitLayout.CSSBox](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-render-cssbox), [FitLayout.Puppeteer](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-render-puppeteer), [FitLayout.PDF](https://github.com/FitLayout/FitLayout/tree/devel/fitlayout-render-pdf)
 - Segmentation methods: [FitLayout.BCS](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-bcs), [FitLayout.VIPS](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-vips), [FitLayout.BasicAreas](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-segm-base)
 - Box tree post-processing: [FitLayout.VisualBoxTree](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/provider/VisualBoxTreeProvider.html)
 - Area tree post-processing: [Fitlayout.ApplyOperators](http://fitlayout.github.io/api/latest/cz/vutbr/fit/layout/provider/OperatorApplicationProvider.html)
