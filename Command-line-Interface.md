@@ -143,7 +143,7 @@ RENDER [OPTIONS] <url>
       <url>                                Input page URL
   -W, --width=width                        Browser window width in pixels (1200)
   -H, --height=height                      Browser window height in pixels (800)
-  -b, --backend=backend_name               The backend to use: cssbox, puppeteer (cssbox)
+  -b, --backend=backend_name               The backend to use: cssbox, puppeteer, pdf (cssbox)
   -O, --options=KEY=VALUE[,KEY=VALUE...]   Additional rendering backend options
   -h, --help                               print help
 ```
@@ -151,6 +151,7 @@ The rendering is provided by a backend. Currently, two backends are available (t
 
 - [CSSBox backend](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-render-cssbox) (default) - a simple built-in backend that supports both HTML+CSS and PDF documents.
 - [Puppeteer backend](https://github.com/FitLayout/FitLayout/tree/main/fitlayout-render-puppeteer) - a full-featured Chromium-based backend with JavaScript support.
+- [PDF backend](https://github.com/FitLayout/FitLayout/tree/devel/fitlayout-render-pdf) - a PDF rendering backend based on [Apache PDFBox](https://pdfbox.apache.org/).
 
 Additional options (the `-O` flag) are backend-specific. See the documentation of the individual backends for installation notes and options.
 
