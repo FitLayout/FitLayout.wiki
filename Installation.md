@@ -38,7 +38,7 @@ mvn -P assembly package
 
 The runnable CLI tool should be then available under `fitlayout-tools/target/FitLayout.jar`.
 
-Note that for using the Chromium-based (puppeteer) renderer, the backend must be installed separately (see  [fitlayout-puppeteer](https://github.com/FitLayout/fitlayout-puppeteer)).
+Note that for using the puppeteer (Chromium and node.js-based) renderer, the backend must be installed separately (see  [fitlayout-puppeteer](https://github.com/FitLayout/fitlayout-puppeteer)). The remaining renderers should work out of the box.
 
 ## Configuration
 
@@ -52,7 +52,7 @@ The [server docker container](https://github.com/FitLayout/docker-images/tree/ma
 
 Property | Description
 ---------| -------------
-`fitlayout.puppeteer.backend` | Path to the configured [fitlayout-puppeteer](https://github.com/FitLayout/fitlayout-puppeteer) rendering backend.
+`fitlayout.puppeteer.backend` | Path to the configured [fitlayout-puppeteer](https://github.com/FitLayout/fitlayout-puppeteer) rendering backend (if used).
 `fitlayout.puppeteer.workdir` | Chromium browser profile path. If not configured a temporary profile will be created for each execution. Set this to a fixed directory to preserve the browser configuration across the executions.
 `fitlayout.puppeteer.wrapper` | A wrapper that should be used for running the backend. This is intended for using `xvfb-run` for runnung Chromium in a virtual framebuffer.
 
