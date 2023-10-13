@@ -73,6 +73,7 @@ Property | Description
 `fitlayout.rdf.path` | Local filesystem path used by the storage (all except `http`)
 `fitlayout.rdf.server` | The remote RDF4J server endpoint used by the `http` storage mode.
 `fitlayout.rdf.repository` | The remote RDF repository name used by the `http` storage mode.
+`fitlayout.rdf.maxQueryLimit` | Maximal allowed value of the query `limit` parameter (defaults to 2048)
 `fitlayout.auth.guestEnabled` | Allow unauthenticated users to use the API (`true` or `false`)
 
 **Mailer settings** (used in multi-repository mode for e-mailing the repository reminders to their owners)
