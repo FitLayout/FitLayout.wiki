@@ -133,7 +133,11 @@ The results will be saved to `results.csv`.
 [[ USE | Command-line-Interface#use ]]      Opens a repository for loading or storing artifacts \
 [[ LIST | Command-line-Interface#list ]]     Lists the repository contents \
 [[ LOAD | Command-line-Interface#load ]]     Loads an artifact from the repository \
-[[ STORE | Command-line-Interface#store ]]    Stores an artifact to the repository
+[[ STORE | Command-line-Interface#store ]]    Stores an artifact to the repository \
+[[ BATCH | Command-line-Interface#batch ]]    Executes commands specified in an external file \
+[[ IMPORT | Command-line-Interface#import ]]    Imports a RDF file to current repository \
+[[ DUMP | Command-line-Interface#dump ]]    Dumps the entire repository to a file \
+[[ CLEAR | Command-line-Interface#clear ]]    Clears the repository
 
 ### RENDER
 Renders a page.
@@ -267,3 +271,36 @@ Then, assuming that the source URLs to render are stored in `urls.txt` (a URL pe
 ./fitlayout.sh USE local BATCH -p 1 -i urls.txt cmd_render
 ```
 
+First, a local artifact repository is opened and then, the commands are executed in a batch.
+
+
+### IMPORT
+Imports a RDF file to current repository.
+
+```
+IMPORT [OPTIONS] rdf_file
+      rdf_file                The input file to import
+  -f, --format=format         Input file format: xml, turtle, ntriples, nquads (nquads).
+  -b, --base=base_uri         The base URI used for import
+  -c, --context=context_iri   The context (IRI) to import the file to
+```
+The repository must have been previously opened using the USE command.
+
+### DUMP
+Dumps the entire repository to a file.
+
+```
+DUMP [OPTIONS]
+  -o, --output-file=path   output file path (uses stdout when not specified)
+  -f, --format=format      Output format: xml, turtle, ntriples, nquads (nquads)
+```
+The repository must have been previously opened using the USE command.
+
+### CLEAR
+Clears the repository.
+
+```
+CLEAR
+```
+
+The repository must have been previously opened using the USE command.
