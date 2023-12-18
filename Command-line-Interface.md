@@ -239,3 +239,31 @@ QUERY [OPTIONS]
   -h, --help               print help
 ```
 The repository must be previously opened using the USE command. The SPARQL query must be specified either by the `-q` or the `-i` option. When output path is not specified, the result is printed to stdout.
+
+### BATCH
+Executes commands specified in an external file. This is typically used for processing multiple artifacts (e.g. rendering or segmenting a set of pages) with possible parallelism.
+
+```
+BATCH [OPTIONS] batch_file
+      batch_file            A text file containing commands to execute
+  -i, --data=<inFile>       Input data file to iterate on
+  -d, --delemiter=<delim>   Data field delimiter in the input data file (default TAB)
+  -p, --threads=<threads>   Number of threads to use for iteration (default 1)
+  -t, --timeout=<timeout>   Thread timeout in seconds (default 60 seconds)
+```
+
+The `inFile` is a text file that contains the source data (e.g. source page URLs to be rendered). Each line of the input file can contain one or more values separated by the delimiter specified using the `-d` switch (TAB by default). For each line in the source file, the commands specified in the `batch_file` are executed (one command with arguments per line). In the `batch_file`, the values from the input file can be referenced using `$1`, `$2`, etc.
+
+For example, for rendering a set of page URLs, the corresponding batch file (e.g. `cmd_render`) would look like
+
+```
+RENDER -O width=1200,persist=3 -b puppeteer $1 
+STORE
+```
+
+Then, assuming that the source URLs to render are stored in `urls.txt` (a URL per line), we may execute the batch as follows:
+
+```
+./fitlayout.sh USE local BATCH -p 1 -i urls.txt cmd_render
+```
+
