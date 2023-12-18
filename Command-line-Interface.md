@@ -195,11 +195,16 @@ When no output file is specified, standard output is used. The output formats ar
 Opens a repository for loading or storing artifacts. This command must be used before using the `LIST`, `LOAD` or `STORE` commands.
 
 ```
-USE <repositoryType>
-      <repositoryType>   Repository type: local, http
+USE [OPTIONS] <repositoryType>
+      <repositoryType>        Repository type: memory, local, http
+  -a, --alias=<alias>         Repository alias; if a repository with the same alias was
+                                already opened, it will be reused
+  -d, --disconnect            Disconnect the repository instead of connecting it
+  -s, --suffix=<pathSuffix>   Repository path suffix to be used with the local repository
+                                (to distinguish multiple local repositories)
 ```
 
-`local` repository type means a local repository on the local filesystem. `http` means a remote [RDF4J Server](https://rdf4j.org/documentation/tools/server-workbench/) accessible via HTTP. The connection parameters for both repository types are configured in the `config.properties` file (see [[ Configuration | Installation#configuration ]]).
+`local` repository type means a local repository on the local filesystem. `http` means a remote [RDF4J Server](https://rdf4j.org/documentation/tools/server-workbench/) accessible via HTTP. The connection parameters for both repository types are configured in the `config.properties` file (see [[ Configuration | Installation#configuration ]]). For local repositories, the suffix specified using the `-s` switch will be added to the path specified in the config file.
 
 ### LIST
 Lists the repository contents: the stored artifacts, their IRIs and types.
