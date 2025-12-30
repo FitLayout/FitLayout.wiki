@@ -20,8 +20,27 @@ FitLayout/2 is an extensible framework for creating applications and algorithms 
 
 ## Publication
 
-If you find FitLayout useful for your scientific work, please cite [the following publication](https://link.springer.com/chapter/10.1007/978-3-319-25518-7_7):
+If you find FitLayout useful for your research, please cite [the following paper](https://link.springer.com/chapter/10.1007/978-3-319-25518-7_7):
 
 ```
 MILIČKA Martin and BURGET Radek. Information Extraction from Web Sources based on Multi-aspect Content Analysis. In: Semantic Web Evaluation Challenges, SemWebEval 2015 at ESWC 2015. Communications in Computer and Information Science, vol. 2015. Portorož: Springer International Publishing, 2015, pp. 81-92. ISBN 978-3-319-25517-0. ISSN 1865-0929.
+```
+
+```bibtex
+@INPROCEEDINGS{fitlayout:eswc,
+   author = {Martin Mili{\v{c}}ka and Radek Burget},
+   title = {Information Extraction from Web Sources based on Multi-aspect Content Analysis},
+   pages = {81--92},
+   booktitle = {Semantic Web Evaluation Challenges, SemWebEval 2015 at ESWC 2015},
+   series = {Communications in Computer and Information Science},
+   journal = {Communications in Computer and Information Science},
+   volume = {2015},
+   number = {548},
+   year = {2015},
+   location = {Portoro{\v{z}}, SI},
+   publisher = {Springer International Publishing},
+   ISBN = {978-3-319-25517-0},
+   ISSN = {1865-0929},
+   language = {english},
+}
 ```
