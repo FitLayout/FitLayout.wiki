@@ -1,0 +1,5 @@
+The [fitlayout-python-client](https://github.com/FitLayout/fitlayout-python-client) package provides a Python library that makes it easy to get data about rendered web pages from the FitLayout server and process it in Python.
+
+It connects to the FitLayout REST API server and allows obtaining [artifact](https://github.com/FitLayout/FitLayout/wiki/Basic-Concepts#artifacts) data, performing SPARQL queries on the [artifact repository](https://github.com/FitLayout/FitLayout/wiki/Basic-Concepts#artifact-repository), modifying the repository content, or running remote FitLayout services. Its primary purpose is the implementation of algorithms for analyzing web pages in Python, where FitLayout serves as a source of data about rendered web pages, including details about the appearance and layout of individual content elements.
+
+Se the [fitlayout-python-client repository](https://github.com/FitLayout/fitlayout-python-client) for installation and usage instructions.
