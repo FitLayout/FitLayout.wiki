@@ -1,5 +1,5 @@
 # FitLayout/2 - Web Page Analysis Framework
-(c) 2015-2021 Radek Burget (burgetr@fit.vutbr.cz)
+(c) 2015-2026 Radek Burget (burgetr@fit.vutbr.cz)
 
 FitLayout/2 is an extensible framework for creating applications and algorithms that analyze rendered web documents. It simplifies and automates the tasks related to web document rendering, modeling and analysis. Its main features include the following:
 
